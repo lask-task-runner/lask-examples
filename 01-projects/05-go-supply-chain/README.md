@@ -5,7 +5,7 @@ A Go program released the way supply-chain guidance now asks for: built for four
 You need **Lask** and **Docker**:
 
 ```bash
-cd example/01-projects/05-go-supply-chain
+cd 01-projects/05-go-supply-chain
 lask sync                                          # one-time, needs network: tools module and images
 export COSIGN_PASSWORD='choose-a-passphrase'
 lask run keygen                                    # one-time: writes cosign.key and cosign.pub

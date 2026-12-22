@@ -5,6 +5,8 @@
 -- the tasks themselves, with a scripted command runner in place of
 -- Docker.
 --
+-- From a checkout of the lask repository, which builds this directory:
+--
 -- > stack test lask:edsl-example
 module Main (main) where
 

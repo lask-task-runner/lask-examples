@@ -121,7 +121,7 @@ Two roles share one repository and one `main.lask`:
 You need **Lask** and **Docker Desktop** (or Rancher Desktop). Kubernetes, Helm, Vault and the monitoring stack all run in containers. The tasks reach the clusters at `host.docker.internal`, which these engines resolve inside containers. A plain Docker Engine on Linux does not.
 
 ```bash
-cd example/01-projects/07-webapp-on-kube
+cd 01-projects/07-webapp-on-kube
 lask sync                  # pulls and pins every image the tasks use
 lask run k3s up            # Vault, monitoring, and the stg and prd clusters
 lask cmd kubectl --context k3d-webapp-stg get pods -n platform  # the cluster answers

@@ -5,7 +5,7 @@ A small Next.js app (App Router, plain JavaScript) with Playwright end-to-end te
 You need **Lask** and **Docker**. No Node.js, no npm, no browsers:
 
 ```bash
-cd example/01-projects/04-nextjs-e2e
+cd 01-projects/04-nextjs-e2e
 lask sync        # one-time, needs network: fetches the tools module, pulls the images
 lask run ci      # install, lint and build, then the browser tests
 ```
@@ -112,12 +112,12 @@ jobs:
           curl -fsSL -o lask.tar.gz "https://github.com/lask-task-runner/lask/releases/download/${VERSION}/lask-${VERSION}-linux-amd64.tar.gz"
           tar -xzf lask.tar.gz && sudo mv ./lask /usr/local/bin
       - run: lask sync --frozen && lask run ci
-        working-directory: example/01-projects/04-nextjs-e2e
+        working-directory: 01-projects/04-nextjs-e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
-          path: example/01-projects/04-nextjs-e2e/playwright-report
+          path: 01-projects/04-nextjs-e2e/playwright-report
 ```
 
 `--frozen` makes `sync` fail rather than move the lock, so CI pulls exactly the image digests your laptop ran. Pin the Lask version too, instead of `latest`, once you depend on it.

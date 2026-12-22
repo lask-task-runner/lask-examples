@@ -1,4 +1,11 @@
-# Examples
+# lask-examples
+
+Examples for [Lask](https://github.com/lask-task-runner/lask), a task runner with a small typed language. To run them, [install Lask](https://lask-task-runner.github.io/guide/installation) and clone this repository:
+
+```bash
+git clone https://github.com/lask-task-runner/lask-examples.git
+cd lask-examples
+```
 
 Three ways in, depending on what you came for.
 
@@ -11,7 +18,7 @@ Three ways in, depending on what you came for.
 Everything here is checked the same way:
 
 ```bash
-cd example/<directory>
+cd <directory>
 lask check          # nothing runs: names, arguments and types only
 lask run --help     # every task in the module, from its own comments
 ```
@@ -50,12 +57,16 @@ One directory per topic, in reading order. The whole of the [Quick Reference](ht
 | [14-docs-and-cli](02-language/14-docs-and-cli) | Doc comments, `@param`, `@complete`, `@hidden`, and how a signature becomes a command line |
 | [15-classes](02-language/15-classes) | Classes, instances, parametric instances, an order for your own types, methods written as values, bounds joined with `+` |
 
-The rules behind all of it are in the [specification](../doc/spec.md).
+The rules behind all of it are in the [specification](https://lask-task-runner.github.io/reference/spec).
 
 ## 03-edsl
 
-Lask programs written in Haskell with `Language.Lask.Embed`, run as the `edsl-example` test suite (`stack test lask:edsl-example`).
+Lask programs written in Haskell with `Language.Lask.Embed`, run as the `edsl-example` test suite of the lask repository, which holds this one as its `example/` submodule (`stack test lask:edsl-example`, from a checkout of lask).
 
 | Directory | Covers |
 | --- | --- |
 | [01-tour](03-edsl/01-tour) | Command words, plain and parallel tasks, recursion, dependent effects, keyword parameters, macros, environment variables — each next to the Lask source it corresponds to |
+
+## How these are checked
+
+The [lask](https://github.com/lask-task-runner/lask) repository pins a commit of this one as a submodule, and its CI checks every project here with the Lask that commit builds. A change here reaches that check, and the documentation site, once the pin in lask is moved to it. `main` may use what the next release of Lask adds; the commit a release was checked with is the one its tag pins.

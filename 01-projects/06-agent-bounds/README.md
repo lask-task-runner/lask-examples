@@ -1,11 +1,11 @@
-A Node project whose tasks are bounded, and what that does with two things a coding agent can bring into it: a task that reaches for the host and a token, which `lask check` refuses before anything runs, and a dependency gone bad, whose upload is refused while the tests pass. This is the project the [agent demo](../../../doc/assets/lask-agent.gif) shows.
+A Node project whose tasks are bounded, and what that does with two things a coding agent can bring into it: a task that reaches for the host and a token, which `lask check` refuses before anything runs, and a dependency gone bad, whose upload is refused while the tests pass. This is the project the [agent demo](https://github.com/lask-task-runner/lask/blob/main/doc/assets/lask-agent.gif) shows.
 
 ## Try it right now
 
 You need **Lask** and **Docker**:
 
 ```bash
-cd example/01-projects/06-agent-bounds
+cd 01-projects/06-agent-bounds
 lask sync       # one-time, needs network: the Node image and Lask's egress proxy
 lask run test
 ```

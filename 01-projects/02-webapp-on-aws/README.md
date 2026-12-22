@@ -5,7 +5,7 @@ This is Lask applied to a real project: a small full-stack app — a Python API,
 You need **Lask** and **Docker**. Nothing else — no Python, no Node.js, no Terraform, no AWS CLI, and for this first step, not even an AWS account:
 
 ```bash
-cd example/01-projects/02-webapp-on-aws
+cd 01-projects/02-webapp-on-aws
 lask sync        # one-time, needs network: fetches the tools module main.lask imports, and pulls the images it uses
 lask run test
 ```
@@ -136,7 +136,7 @@ You'll need an AWS account and an IAM user (or role) with these managed policies
 Drop that user's credentials into a `.env` file in this directory:
 
 ```bash
-cd example/01-projects/02-webapp-on-aws
+cd 01-projects/02-webapp-on-aws
 
 cat > .env <<'EOF'
 export AWS_DEFAULT_REGION=us-west-1
@@ -150,7 +150,7 @@ EOF
 ## The full loop
 
 ```bash
-cd example/01-projects/02-webapp-on-aws
+cd 01-projects/02-webapp-on-aws
 source .env
 
 lask run deploy       # infra, build, upload. grab a coffee

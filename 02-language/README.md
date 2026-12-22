@@ -14,7 +14,7 @@ The numbers are a reading order, not a dependency order. Starting from nothing, 
 Seven of the topics run nothing but the language and need no Docker (marked **Pure** below). The rest run real commands in real containers:
 
 ```bash
-cd example/02-language/<topic>
+cd 02-language/<topic>
 lask check          # always first: nothing runs, everything is resolved
 lask envs list      # which images this module can reach for
 lask sync           # pull or build them; run and eval never pull images

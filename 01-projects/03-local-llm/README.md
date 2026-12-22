@@ -5,7 +5,7 @@ A local large language model, driven entirely by Lask tasks: pull a model, ask i
 You need **Lask** and **Docker**. No Ollama, no Python, no GPU, no account:
 
 ```bash
-cd example/01-projects/03-local-llm
+cd 01-projects/03-local-llm
 lask sync                              # one-time, needs network: pulls the two images
 lask run pull                          # one-time, needs network: downloads a ~400 MB model
 lask eval ask "Write a haiku about task runners"

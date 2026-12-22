@@ -49,7 +49,7 @@ export default defineConfig({
     navigationTimeout: 60_000,
 
     // Artifacts land under /work/e2e/... which is the host's
-    // example/04-webapp/e2e/... via lask's bind mount.
+    // 02-webapp-on-aws/e2e/... via lask's bind mount.
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

@@ -1,6 +1,6 @@
 {
     "images": {
-        "#.lask/deps/sha256-0cad5065e2ade9091dbb5845b18a23b94591aa091e60f6a33063bb250bef2d35/lib/images/unix/Dockerfile": {
+        "#.lask/deps/sha256-5bb3c42697f1d88abe2fc7556a8bc0526d975fd6705880249d7854af452966a6/lib/images/unix/Dockerfile": {
             "commands": {
                 "bzip2": "present",
                 "curl": "present",
@@ -17,36 +17,45 @@
                 "zip": "present"
             },
             "kind": "recipe",
-            "tag": "lask/9e46282b825947b502364939174a02062cc2cf0daaf68ff59c9a3652a2e8a22b"
+            "tag": "lask/f3c70895086faa4a967d64417a96c18716f8adcbadc4e43c6170a2fdca98bfe6"
         },
         "#amazon/aws-cli:2.36.41": {
             "digest": "sha256:be7c8de0160a2e2269159bc2634c002c85b1a21d6322e2ad513b3f7f48325c99",
             "kind": "registry",
             "ref": "amazon/aws-cli:2.36.41"
         },
+        "#amazon/aws-cli:2.43.7": {
+            "digest": "sha256:7c55c4b0a46756763006bc78766dcbcbb30f1642f26a5ec73b31af255bff12bd",
+            "kind": "registry",
+            "ref": "amazon/aws-cli:2.43.7"
+        },
+        "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
+            "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",
+            "kind": "registry",
+            "ref": "ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d"
+        },
         "#hashicorp/terraform:1.16.2": {
             "digest": "sha256:c3308fcbb530627c102c4c4b993e226b202429084328c3cc505cc2a69342e883",
             "kind": "registry",
             "ref": "hashicorp/terraform:1.16.2"
         },
-        "#hashicorp/terraform:1.16.4": {
-            "digest": "sha256:985cdc6c1d9b0a65b83377f666efd2f740b47f02ac55be1ced3d18f7d3b0e829",
+        "#hashicorp/terraform:1.17.3": {
+            "digest": "sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f",
             "kind": "registry",
-            "ref": "hashicorp/terraform:1.16.4"
+            "ref": "hashicorp/terraform:1.17.3"
         },
         "#mcr.microsoft.com/playwright:v1.62.1-jammy": {
             "digest": "sha256:b3251f7ff1a9fa559a28d1c67eaa15fc1a9800f7845e82756caea7842967f615",
             "kind": "registry",
             "ref": "mcr.microsoft.com/playwright:v1.62.1-jammy"
         },
-        "#mcr.microsoft.com/playwright:v1.63.0-noble": {
-            "digest": "sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27",
+        "#mcr.microsoft.com/playwright:v1.66.0-noble": {
+            "digest": "sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
             "kind": "registry",
-            "ref": "mcr.microsoft.com/playwright:v1.63.0-noble"
+            "ref": "mcr.microsoft.com/playwright:v1.66.0-noble"
         },
         "#node:24.22.1-alpine3.24": {
             "commands": {
-                "corepack": "present",
                 "node": "present",
                 "npm": "present",
                 "npx": "present"
@@ -55,16 +64,35 @@
             "kind": "registry",
             "ref": "node:24.22.1-alpine3.24"
         },
+        "#node:26.15.0-alpine3.25": {
+            "commands": {
+                "node": "present",
+                "npm": "present",
+                "npx": "present"
+            },
+            "digest": "sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3",
+            "kind": "registry",
+            "ref": "node:26.15.0-alpine3.25"
+        },
         "#python:3.12.14-alpine3.24": {
+            "commands": {
+                "pip": "present",
+                "python": "present"
+            },
+            "digest": "sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111",
+            "kind": "registry",
+            "ref": "python:3.12.14-alpine3.24"
+        },
+        "#python:3.15.3-alpine3.25": {
             "commands": {
                 "pip": "present",
                 "pip3": "present",
                 "python": "present",
                 "python3": "present"
             },
-            "digest": "sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111",
+            "digest": "sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b",
             "kind": "registry",
-            "ref": "python:3.12.14-alpine3.24"
+            "ref": "python:3.15.3-alpine3.25"
         }
     },
     "lock_version": 1,

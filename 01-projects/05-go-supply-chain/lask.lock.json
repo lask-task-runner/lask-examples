@@ -1,14 +1,14 @@
 {
     "images": {
-        "#.lask/deps/sha256-0cad5065e2ade9091dbb5845b18a23b94591aa091e60f6a33063bb250bef2d35/lib/images/anchore/Dockerfile": {
+        "#.lask/deps/sha256-5bb3c42697f1d88abe2fc7556a8bc0526d975fd6705880249d7854af452966a6/lib/images/anchore/Dockerfile": {
             "commands": {
                 "grype": "present",
                 "syft": "present"
             },
             "kind": "recipe",
-            "tag": "lask/424169686a2d81d5e845506fcc0a98740a08b1e4f47b00192c87809cd4a0451f"
+            "tag": "lask/271914061507de23ed25ddb0d06809a96d879b816949e1359e0e9560efd1b744"
         },
-        "#.lask/deps/sha256-0cad5065e2ade9091dbb5845b18a23b94591aa091e60f6a33063bb250bef2d35/lib/images/unix/Dockerfile": {
+        "#.lask/deps/sha256-5bb3c42697f1d88abe2fc7556a8bc0526d975fd6705880249d7854af452966a6/lib/images/unix/Dockerfile": {
             "commands": {
                 "bzip2": "present",
                 "curl": "present",
@@ -27,16 +27,21 @@
                 "zip": "present"
             },
             "kind": "recipe",
-            "tag": "lask/9e46282b825947b502364939174a02062cc2cf0daaf68ff59c9a3652a2e8a22b"
+            "tag": "lask/f3c70895086faa4a967d64417a96c18716f8adcbadc4e43c6170a2fdca98bfe6"
         },
-        "#golang:1.27.2-trixie": {
+        "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
+            "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",
+            "kind": "registry",
+            "ref": "ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d"
+        },
+        "#golang:1.27.5-trixie": {
             "commands": {
                 "go": "present",
                 "gofmt": "present"
             },
-            "digest": "sha256:47667934874913a449b96faa7ef4777fa285d9ec29126ee80ed61c45b7cccf0e",
+            "digest": "sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50",
             "kind": "registry",
-            "ref": "golang:1.27.2-trixie"
+            "ref": "golang:1.27.5-trixie"
         },
         "#tools/cosign.Dockerfile": {
             "commands": {

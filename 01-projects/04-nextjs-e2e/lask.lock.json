@@ -1,20 +1,19 @@
 {
     "images": {
+        "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
+            "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",
+            "kind": "registry",
+            "ref": "ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d"
+        },
         "#mcr.microsoft.com/playwright:v1.63.0-noble": {
             "digest": "sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27",
             "kind": "registry",
             "ref": "mcr.microsoft.com/playwright:v1.63.0-noble"
         },
-        "#node:24.22.1-alpine3.24": {
-            "commands": {
-                "corepack": "present",
-                "node": "present",
-                "npm": "present",
-                "npx": "present"
-            },
-            "digest": "sha256:6a1c190e17215d844926b0677f4bf87273ff7d5e54db06d3b5b5863ab0b09a3d",
+        "#mcr.microsoft.com/playwright:v1.66.0-noble": {
+            "digest": "sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe",
             "kind": "registry",
-            "ref": "node:24.22.1-alpine3.24"
+            "ref": "mcr.microsoft.com/playwright:v1.66.0-noble"
         },
         "#node:24.22.1-bookworm-slim": {
             "commands": {
@@ -25,6 +24,16 @@
             "digest": "sha256:1681862882da07ee5476fee047bcf34138833f1df42633bb25bcb0f438d5bf3d",
             "kind": "registry",
             "ref": "node:24.22.1-bookworm-slim"
+        },
+        "#node:26.15.0-alpine3.25": {
+            "commands": {
+                "node": "present",
+                "npm": "present",
+                "npx": "present"
+            },
+            "digest": "sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3",
+            "kind": "registry",
+            "ref": "node:26.15.0-alpine3.25"
         }
     },
     "lock_version": 1,

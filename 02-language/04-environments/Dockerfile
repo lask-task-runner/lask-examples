@@ -2,4 +2,7 @@
 # rather than pulled by name. `lask sync` is what materializes it.
 FROM alpine:3.22.2
 
-RUN apk add --no-cache jq=1.8.2-r0
+# The build is given only the files the recipe's `inputs` name, which is
+# why main.lask lists this one.
+COPY packages.txt /etc/packages.txt
+RUN apk add --no-cache $(cat /etc/packages.txt)

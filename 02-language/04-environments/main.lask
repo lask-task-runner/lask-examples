@@ -53,10 +53,16 @@ sealed = #alpine:3.22.2{
 }
 
 // The other form of an image: a recipe, named by its Dockerfile's path.
-// What decides the image goes in parentheses: the path, `context` and
+// What decides the image goes in parentheses: `context`, `inputs` and
 // `build_args`, literals inside this module's own tree, which is what
 // keeps the set of images a module uses enumerable and pinnable.
-built = #./Dockerfile(context = ".")
+//
+// `inputs` lists the files and directories the Dockerfile copies,
+// relative to `context`, which is the Dockerfile's own directory when
+// left out. The build is given those and nothing else, and their
+// contents are part of what the image is: edit packages.txt, and
+// `lask run` asks for a `lask sync` rather than use the old image.
+built = #./Dockerfile(inputs = ["packages.txt"])
 
 // A function can let its caller choose the image, and say how to run
 // whichever it gets. The default image is written here, and a caller's

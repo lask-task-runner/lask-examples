@@ -63,7 +63,7 @@ The thing to take away: every `case` needs an `else`, last, always — exhaustiv
 
 ## 04-environments
 
-**Docker.** `#local`, a tag-pinned image, a digest-pinned one, resource limits and other container options, an image built from the local `Dockerfile`, environments held in a `Map<String, Environment>` and chosen at run time, and `with_container`, which runs several commands in one container.
+**Docker.** `#local`, a tag-pinned image, a digest-pinned one, resource limits and other container options, an image built from the local `Dockerfile` and the file it copies, listed in `inputs`, environments held in a `Map<String, Environment>` and chosen at run time, and `with_container`, which runs several commands in one container.
 
 ```bash
 lask envs list               # every image, and whether each is on the container engine
@@ -72,6 +72,8 @@ lask eval tool-versions
 lask eval uname-in --env built
 lask eval kept-in-session
 ```
+
+To see what `inputs` does, add a line to `packages.txt`, such as `curl`, and run `lask eval jq-version`: it stops and asks for `lask sync`, which builds the new image.
 
 The thing to take away: an environment is a value. A command that names none is a static error, never a quiet fall back to the host.
 

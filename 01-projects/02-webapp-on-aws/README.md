@@ -114,6 +114,21 @@ E-CLI-USAGE: the argument 'email' is "bad", which is not an Email (it does not s
 
 `test_e2e` reads its default from `E2E_EMAIL`, which is checked the same way when the task is called. A value the file computes itself is proved instead: `lask check` refuses a call that might pass something that is not an address.
 
+`preflight` checks a deploy without running it. It reads from AWS, changes nothing, and fails when it finds a problem; `deploy` runs the same checks first, so a problem they can see stops it before anything is built or created:
+
+```console
+$ lask run preflight
+ok         credentials: account 123456789012
+ok         default VPC: subnets in 2 availability zones
+ok         database class: db.t4g.micro is offered for Postgres 16
+problem    aws_db_instance.webapp: 'webapp-db' exists and is not in infra/terraform.tfstate
+unchecked  build_web: its arguments come from terraform apply
+...
+E-RUNTIME: preflight found 1 problem(s); nothing was changed
+```
+
+(The timestamps and the commands it runs are left out here.) What cannot be known before the deploy runs is listed as `unchecked`. That list is written by hand in `deploy_preflight`: a step added to `deploy` needs its line there too. `within` holds the checks to AWS, with no write to the project. It does not tell a read from a write at AWS; only a read-only credential would.
+
 ## What you're building
 
 A cheap, disposable AWS stack.
@@ -153,6 +168,7 @@ EOF
 cd 01-projects/02-webapp-on-aws
 source .env
 
+lask run preflight    # optional: checks the account, changes nothing
 lask run deploy       # infra, build, upload. grab a coffee
 
 lask run create_user you@example.com 'Passw0rd123'   # you'll need this to log in

@@ -147,6 +147,128 @@ internal output_field(os: Map<String, Any>, name: String): String = do {
   as_string(get(entry, "value"))
 }
 
+// What one check of a preflight found. "unchecked" is what cannot be known
+// before the deploy runs; it is reported, so that a preflight never looks
+// more thorough than it is. Assumed (`where!!`), since a finding that comes
+// back through `all` or a function value cannot be proven to hold one of
+// these; it is still checked as it runs.
+type Status = String where!! contains_array(["ok", "problem", "unchecked"], it)
+type Finding = Record<status: Status, check: String, detail: String>
+
+// What a preflight may reach: AWS only, and no write to the project. This bounds where a check connects, not what it asks of
+// AWS: only a read-only credential would bound that.
+access ReadsAws = {
+  files: { ".": "ro" },
+  volumes: false,
+  outbound: ["*.amazonaws.com:443"]
+}
+
+internal aws_reader = tools.aws.env(
+  image = #amazon/aws-cli:2.36.41,
+  access_key_id = aws_access_key_id,
+  secret_access_key = aws_secret_access_key,
+  region = aws_region,
+  base_access = "none",
+  egress = ["*.amazonaws.com:443"]
+)
+internal state_reader = #hashicorp/terraform:1.16.2{ base_access: { ".": "ro" }, network: "none" }
+
+// Runs one check. A check that cannot finish, for want of a permission
+// say, is a problem and not a pass.
+internal checked(name: String, body: Function<Finding>): Finding = try {
+  body()
+} catch (e) {
+  { status: "problem", check: name, detail: "the check failed: #{trim(e.message)}" }
+}
+
+// The resources infra/ already manages, by address; none before the first
+// deploy. The state file is named rather than reached with -chdir, which
+// would need `terraform init` to have run.
+internal managed_resources(): Array<String> =
+  file_exists("infra/terraform.tfstate", state_reader)
+    ? split(trim($[state_reader]{ terraform state list -state=infra/terraform.tfstate }), "\n")
+    : []
+
+// RDS needs subnets in two availability zones, and infra/ takes them from
+// the default VPC.
+internal check_network(): Finding = do {
+  zones: Array<String> = cast(from_json($[aws_reader]{ aws ec2 describe-subnets \
+    --filters Name=default-for-az,Values=true --query "Subnets[].AvailabilityZone" --output json }))
+  n = size(unique(zones))
+  n >= 2
+    ? { status: "ok", check: "default VPC", detail: "subnets in #{n} availability zones" }
+    : { status: "problem", check: "default VPC", detail: "RDS needs default subnets in 2 availability zones, and there are #{n}" }
+}
+
+// The instance class and engine of infra/rds.tf, offered in this region.
+internal check_db_offering(): Finding = do {
+  classes: Array<String> = cast(from_json($[aws_reader]{ aws rds describe-orderable-db-instance-options \
+    --engine postgres --db-instance-class db.t4g.micro \
+    --query "OrderableDBInstanceOptions[?starts_with(EngineVersion, '16.')].EngineVersion" --output json }))
+  size(classes) > 0
+    ? { status: "ok", check: "database class", detail: "db.t4g.micro is offered for Postgres 16" }
+    : { status: "problem", check: "database class", detail: "db.t4g.micro is not offered for Postgres 16 in #{aws_region}" }
+}
+
+// A name infra/ fixes must be free, or already be the resource infra/
+// manages: one left by another checkout or a lost state fails the apply
+// part way. `found` lists the names in use, so that a failed call is never
+// read as a free name.
+internal check_name(managed: Array<String>, address: String, name: String, found: Function<String>): Finding = do {
+  names: Array<String> = cast(from_json(found()))
+  contains_array(managed, address)
+    ? { status: "ok", check: address, detail: "already managed by infra/" }
+    : contains_array(names, name)
+      ? { status: "problem", check: address, detail: "'#{name}' exists and is not in infra/terraform.tfstate" }
+      : { status: "ok", check: address, detail: "'#{name}' is free" }
+}
+
+// The preflight of `terraform apply` in infra/.
+internal infra_preflight(account: String): Array<Finding> = do {
+  managed = managed_resources()
+  all([
+    async checked("default VPC", check_network),
+    async checked("database class", check_db_offering),
+    async checked("aws_s3_bucket.frontend", \() -> check_name(managed, "aws_s3_bucket.frontend", "lask-webapp-frontend-#{account}",
+      \() -> $[aws_reader]{ aws s3api list-buckets --query "Buckets[].Name" --output json })),
+    async checked("aws_db_instance.webapp", \() -> check_name(managed, "aws_db_instance.webapp", "webapp-db",
+      \() -> $[aws_reader]{ aws rds describe-db-instances --query "DBInstances[].DBInstanceIdentifier" --output json })),
+    async checked("aws_iam_role.lambda_iam_role", \() -> check_name(managed, "aws_iam_role.lambda_iam_role", "terraform_lambda_iam_role",
+      \() -> $[aws_reader]{ aws iam list-roles --query "Roles[].RoleName" --output json })),
+    async checked("aws_lambda_function.test_terraform", \() -> check_name(managed, "aws_lambda_function.test_terraform", "test_terraform",
+      \() -> $[aws_reader]{ aws lambda list-functions --query "Functions[].FunctionName" --output json }))
+  ])
+}
+
+// What can be known of a deploy before it changes anything. It is composed
+// by hand: each step of `deploy` has its findings here, and a step whose
+// input another step makes is listed as unchecked.
+deploy_preflight(): Array<Finding> within ReadsAws & { secrets: [aws_access_key_id, aws_secret_access_key] } = do {
+  account = try {
+    trim($[aws_reader]{ aws sts get-caller-identity --query Account --output text })
+  } catch (e) {
+    fail(error(1, "could not sign in to AWS, so nothing else was checked: #{trim(e.message)}"))
+  }
+  concat_array(
+    [{ status: "ok", check: "credentials", detail: "account #{account}" }],
+    concat_array(infra_preflight(account), [
+      { status: "unchecked", check: "build_lambda_deps", detail: "has no preflight" },
+      { status: "unchecked", check: "build_web", detail: "its arguments come from terraform apply" },
+      { status: "unchecked", check: "upload", detail: "its bucket and distribution come from terraform apply" }
+    ])
+  )
+}
+
+// Reports what a preflight found, and fails when any of it is a problem.
+internal require_ok(findings: Array<Finding>): Void = do {
+  for (f: findings) { log("#{pad_end(f.status, 10, " ")} #{f.check}: #{f.detail}") }
+  problems = size(filter(findings, \(f) -> f.status == "problem"))
+  if (problems > 0) { fail(error(1, "preflight found #{problems} problem(s); nothing was changed")) }
+}
+
+// Checks a deploy without running it: reads from AWS, and changes nothing.
+preflight() = require_ok(deploy_preflight())
+
 // Deploys everything: applies the Terraform infra, builds the frontend
 // against it, and uploads the result to S3/CloudFront.
 //
@@ -157,7 +279,12 @@ internal output_field(os: Map<String, Any>, name: String): String = do {
 //
 // The two AWS keys are the only secrets its commands are given, and only
 // as variables.
+//
+// The preflight comes first, so a problem it can see stops the deploy
+// before anything is built or changed.
 deploy() within { secrets: [aws_access_key_id, aws_secret_access_key] } = do {
+  require_ok(deploy_preflight())
+
   build_lambda_deps()
   $ terraform -chdir=infra init -input=false -no-color
   $ terraform -chdir=infra apply -input=false -no-color -auto-approve
